@@ -41,7 +41,7 @@ const Admin = () => {
   const fetchLocations = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('http://localhost:5001/api/getlocations');
+      const response = await axios.get('https://localizationdp-backend.onrender.com/api/getlocations');
       setLocations(response.data);
       setError(null);
     } catch (err) {
@@ -58,7 +58,7 @@ const Admin = () => {
 
   const deleteLocation = async (id) => {
     try {
-      await axios.delete(`http://localhost:5001/api/deletelocation/${id}`);
+      await axios.delete(`https://localizationdp-backend.onrender.com/api/deletelocation/${id}`);
       setLocations(locations.filter(loc => loc.id !== id));
       if (selectedLocation && selectedLocation.id === id) {
         setSelectedLocation(null);
